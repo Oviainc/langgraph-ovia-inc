@@ -1,8 +1,35 @@
 ![Ovia Inc — LangGraph: low-level orchestration framework for building resilient agents](.github/images/logo-light.svg)
 
-> **Ovia Inc fork** — We maintain this fork of [langchain-ai/langgraph](https://github.com/langchain-ai/langgraph), the low-level orchestration framework for building resilient agents — graphs of steps with durable execution, human-in-the-loop points, and state that survives failure, from the LangChain team.
->
-> **Story:** most agent frameworks hide the control flow; LangGraph exposes it as a graph a team can inspect, interrupt, and resume. That explicitness is what production agent work eventually demands, and it is the orchestration reference the rest of the harness shelf gets measured against. The fork sits on the harness shelf for evaluation in multi-step agent builds. Upstream credit: LangChain. License: MIT (see LICENSE). The upstream project is documented below.
+## Ovia Inc LangGraph fork
+
+This repository is a fork of [langchain-ai/langgraph](https://github.com/langchain-ai/langgraph), held in the Ovia Inc collection for evaluation. Modifications by Ovia Inc: this header (Ovia section, story, and reference note), first added in short form on November 10, 2026 and expanded to the full standard on December 2, 2026. Upstream code and content are otherwise unchanged from the fork point, except where a later commit says so. All credit for the project belongs to the upstream authors and contributors; the licence is MIT, as recorded in the upstream repository.
+
+### What this is
+
+LangGraph is a low-level orchestration framework for building long-running, stateful agents. It models an agent as a graph of steps, with durable execution that resumes from where a run left off, human-in-the-loop points where a person can inspect and modify state, and memory in both working and persistent forms. It is built by the LangChain team and can be used with or without the LangChain framework, which sits beside it in this collection.
+
+### Story
+
+Most agent frameworks hide the control flow; LangGraph exposes it as a graph a team can inspect, interrupt, and resume. That explicitness is what production agent work eventually demands, and it is the orchestration reference the rest of the harness shelf gets measured against. We forked langchain-ai/langgraph on November 10, 2026 so the shelf holds the reference itself: when a multi-step agent build needs state that survives failure, a pause for a person, or a path that can be read after the fact, this is the design the other frameworks are compared with, on the same evaluation workloads.
+
+### What we evaluate
+
+- Durable execution in practice: whether a long-running agent resumes from the exact point of failure, and what state discipline that asks of the builder.
+- Human-in-the-loop as a control surface: inspecting and modifying agent state mid-run, and how that fits review and approval steps in managed operations.
+- Memory shape: short-term working memory against long-term persistent memory, and where each belongs in a stateful build.
+- Graph explicitness against the hidden-flow frameworks on the same shelf, on the same multi-step workloads, including the base LangChain framework held beside it.
+
+### OVIA en français
+
+OVIA est un studio et un laboratoire qui conçoit, construit et exploite des technologies pour tous, dans tous les domaines. LangGraph est un cadre d'orchestration de bas niveau pour construire des agents résilients et durables : le flux de contrôle y prend la forme d'un graphe que l'on peut inspecter, interrompre et reprendre, avec une exécution durable et des points d'intervention humaine. Nous l'évaluons comme la référence d'orchestration de l'étagère des harnais, sur les mêmes charges de travail que les autres cadres. Le crédit du projet revient aux auteurs en amont et la licence MIT est préservée.
+
+### OVIA en español
+
+OVIA es un estudio y un laboratorio que diseña, construye y opera tecnología para cualquier persona, en cualquier dominio. LangGraph es un marco de orquestación de bajo nivel para construir agentes resilientes y duraderos: el flujo de control toma la forma de un grafo que se puede inspeccionar, interrumpir y reanudar, con ejecución durable y puntos de intervención humana. Lo evaluamos como la referencia de orquestación del estante de arneses, con las mismas cargas de trabajo que los demás marcos. El crédito del proyecto corresponde a los autores originales y se conserva la licencia MIT.
+
+### Modifications and sync
+
+Ovia modifications are documentation only: this header, expanded on December 2, 2026 from the short fork note that stood here before. A sync was not applied in this pass; the exact ahead and behind count was not verified in this run, because the public compare endpoint returned a rate limit response on December 2, 2026, and a reviewed sync is the recommendation.
 
 ---
 
